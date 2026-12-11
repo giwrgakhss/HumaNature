@@ -1,0 +1,336 @@
+/* HumaNature — navigation menu */
+
+/* Logo and hamburger button */
+
+.menu-brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 16px;
+}
+
+.menu-toggle {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  padding: 5px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--pantalon);
+  transition: color 0.2s ease;
+}
+
+/* The three hamburger lines */
+
+.menu-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  background: currentColor;
+  transition: width 0.2s ease;
+}
+
+.menu-toggle:hover,
+.menu-toggle:active {
+  color: var(--green-smoke);
+}
+
+.menu-toggle:hover span:nth-child(2) {
+  width: 17px;
+}
+
+/* Sidebar */
+
+.site-menu-dialog {
+  position: fixed;
+  inset: 0 auto 0 0;
+
+  width: max(320px, 33.333vw);
+  max-width: none;
+
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+
+  margin: 0;
+  padding: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  border: 0;
+  border-radius: 0;
+
+  background: var(--green-smoke);
+  color: var(--paper);
+
+  box-shadow: 10px 0 45px rgb(38 52 47 / 15%);
+}
+
+/* Opening animation */
+
+.site-menu-dialog[open] {
+  animation: menu-slide-in 0.35s ease both;
+}
+
+@keyframes menu-slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Overlay behind the sidebar */
+
+.site-menu-dialog::backdrop {
+  background: rgb(38 52 47 / 45%);
+  animation: menu-backdrop-in 0.3s ease both;
+}
+
+@keyframes menu-backdrop-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Prevent background scrolling */
+
+body:has(.site-menu-dialog[open]) {
+  overflow: hidden;
+}
+
+/* Sidebar content */
+
+.site-menu-content {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  padding: clamp(26px, 3.5vw, 55px);
+}
+
+/* Sidebar header */
+
+.site-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.site-menu-logo {
+  color: var(--paper);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  text-decoration: none;
+}
+
+.site-menu-logo span {
+  color: var(--jitney);
+}
+
+/* Close button */
+
+.menu-close {
+  position: relative;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  flex-shrink: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--paper);
+  font-size: 30px;
+  line-height: 1;
+  transition: background-color 0.2s ease;
+}
+
+.menu-close:hover {
+  background: rgb(255 255 255 / 15%);
+}
+
+/* Navigation */
+
+.site-menu-navigation {
+  margin-top: clamp(45px, 9vh, 100px);
+}
+
+.site-menu-eyebrow {
+  margin-bottom: 20px;
+  color: var(--paper);
+  opacity: 0.75;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.site-menu-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-menu-list li {
+  border-bottom: 1px solid rgb(244 240 232 / 25%);
+}
+
+.site-menu-link {
+  display: flex;
+  min-height: 76px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0;
+
+  color: var(--paper);
+  font-size: clamp(23px, 2.3vw, 34px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  text-decoration: none;
+
+  transition: padding 0.2s ease,
+              color 0.2s ease;
+}
+
+.site-menu-link:hover {
+  padding-left: 9px;
+  color: var(--white);
+}
+
+/* Current page */
+
+.site-menu-link.is-current {
+  font-weight: 700;
+}
+
+.site-menu-arrow {
+  flex-shrink: 0;
+  color: var(--paper);
+  font-size: 21px;
+  font-weight: 400;
+  opacity: 0.75;
+  transition: transform 0.2s ease;
+}
+
+.site-menu-link:hover .site-menu-arrow {
+  opacity: 1;
+  transform: translate(3px, -3px);
+}
+
+/* Sidebar footer */
+
+.site-menu-footer {
+  margin-top: auto;
+  padding-top: 60px;
+}
+
+.site-menu-footer p {
+  max-width: 290px;
+  color: var(--paper);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.site-menu-footer .menu-tagline {
+  opacity: 0.8;
+}
+
+/* Accessible focus */
+
+.site-menu-dialog :focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 5px;
+}
+
+/* Mobile */
+
+@media (max-width: 720px) {
+
+  .site-menu-dialog {
+    width: 100vw;
+    max-width: none;
+  }
+
+  .site-menu-content {
+    padding: 30px;
+  }
+
+  .site-menu-link {
+    min-height: 78px;
+    font-size: clamp(25px, 6vw, 34px);
+  }
+
+  .site-menu-navigation {
+    margin-top: 60px;
+  }
+
+  .menu-brand {
+    gap: 10px;
+  }
+
+}
+
+/* Smaller mobile devices */
+
+@media (max-width: 400px) {
+
+  .site-header {
+    flex-wrap: wrap;
+  }
+
+  .menu-brand {
+    gap: 6px;
+  }
+
+  .menu-toggle {
+    width: 30px;
+  }
+
+  .menu-toggle span {
+    width: 22px;
+  }
+
+  .menu-brand .logo {
+    font-size: 24px;
+  }
+
+  .site-menu-content {
+    padding: 24px;
+  }
+
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .site-menu-dialog[open],
+  .site-menu-dialog::backdrop {
+    animation: none;
+  }
+
+  .site-menu-link,
+  .site-menu-arrow,
+  .menu-toggle span {
+    transition: none;
+  }
+
+}
